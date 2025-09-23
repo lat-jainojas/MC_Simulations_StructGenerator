@@ -202,11 +202,11 @@ class ProgressWindow:
 
 
 class MonteCarloGUI:
-    """Main GUI for Monte Carlo simulation of unified aerodynamic coefficients."""
+    """Main GUI for Monte Carlo simulation of ArduPilot SITL aerodynamic coefficients."""
     
     def __init__(self):
         self.root = tk.Tk()
-        self.root.title("Unified Aerodynamic Model Monte Carlo Simulation")
+        self.root.title("ArduPilot SITL Aerodynamic Coefficients Monte Carlo Simulation")
         self.root.geometry("1200x800")
         
         # Make window resizable and set minimum size
@@ -260,7 +260,7 @@ class MonteCarloGUI:
         # Title
         title_label = ttk.Label(
             main_frame, 
-            text="Unified Aerodynamic Model Monte Carlo Simulation", 
+            text="ArduPilot SITL Aerodynamic Coefficients Monte Carlo Simulation", 
             font=('Arial', 16, 'bold')
         )
         title_label.pack(pady=(0, 10))
@@ -349,24 +349,30 @@ class MonteCarloGUI:
         self.open_results_button.pack(side=tk.LEFT)
     
     def _create_coefficient_tabs(self):
-        """Create organized tabs for coefficient input - UNIFIED MODEL ONLY."""
-        # Group coefficients by category - UNIFIED MODEL ONLY
+        """Create organized tabs for coefficient input - ARDUPILOT SITL FORMAT."""
+        # Group coefficients by category - ARDUPILOT SITL FORMAT
         coefficient_groups = {
-            "Basic Properties": ["s", "b", "c", "mcoeff", "oswald", "alpha_stall"],
-            "Control Limits": ["deltaa_max", "deltae_max", "deltar_max"],
-            "Unified CL Model": [
-                "cl_base_0", "cl_base_alpha", "cl_deltae", "cl_deltaf", 
-                "cl_deltaa_L", "cl_deltaa_R", "cl_cmu", "cl_alpha_cmu"
+            "Geometry": ["s", "b", "c"],
+            "Lift Coefficients": [
+                "c_lift_0", "c_lift_deltae", "c_lift_a", "c_lift_q"
             ],
-            "Unified CD Model": [
-                "cd_base_0", "cd_deltae", "cd_deltaf", "cd_deltaa_L", "cd_deltaa_R",
-                "cd_cmu", "cd_alpha_cmu", "cd_k_base", "cd_k_controls"
+            "Additional Parameters": ["mcoeff", "oswald", "alpha_stall"],
+            "Drag Coefficients": [
+                "c_drag_0", "c_drag_q", "c_drag_deltae", "c_drag_p", "c_drag_a"
             ],
-            "Unified CM Model": [
-                "cm_base_0", "cm_base_alpha", "cm_deltae", "cm_deltaf", "cm_deltaa_L",
-                "cm_deltaa_R", "cm_cmu", "cm_alpha_cmu", "cm_alpha_deltae",
-                "cm_post_stall_0", "cm_post_stall_cl"
-            ]
+            "Side Force Coefficients": [
+                "c_y_0", "c_y_b", "c_y_p", "c_y_r", "c_y_deltaa", "c_y_deltar"
+            ],
+            "Roll Moment Coefficients": [
+                "c_l_0", "c_l_p", "c_l_b", "c_l_r", "c_l_deltaa", "c_l_deltar"
+            ],
+            "Pitch Moment Coefficients": [
+                "c_m_0", "c_m_a", "c_m_q", "c_m_deltae"
+            ],
+            "Yaw Moment Coefficients": [
+                "c_n_0", "c_n_b", "c_n_p", "c_n_r", "c_n_deltaa", "c_n_deltar"
+            ],
+            "Control Surface Limits": ["deltaa_max", "deltae_max", "deltar_max"]
         }
         
         for group_name, coeff_names in coefficient_groups.items():
@@ -707,12 +713,12 @@ class MonteCarloGUI:
         """Show about dialog."""
         messagebox.showinfo(
             "About",
-            "Unified Aerodynamic Model Monte Carlo Simulation\n\n"
+            "ArduPilot SITL Aerodynamic Coefficients Monte Carlo Simulation\n\n"
             "A specialized tool for generating Monte Carlo samples of\n"
-            "unified aerodynamic model coefficients for advanced\n"
-            "aircraft simulation and analysis.\n\n"
+            "ArduPilot SITL compatible aerodynamic coefficients for\n"
+            "flight simulation and analysis.\n\n"
             "Features:\n"
-            "• 34 unified aerodynamic coefficients (CL, CD, CM models)\n"
+            "• 39 ArduPilot SITL native aerodynamic coefficients\n"
             "• Multiple probability distributions\n"
             "• Progress tracking\n"
             "• CSV export with statistics\n"

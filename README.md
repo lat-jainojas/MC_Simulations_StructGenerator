@@ -1,14 +1,15 @@
-# Aerodynamic Coefficients Monte Carlo Simulation
+# ArduPilot SITL Aerodynamic Coefficients Monte Carlo Simulation
 
-A comprehensive tool for generating Monte Carlo samples of aerodynamic coefficients for aircraft simulation and analysis.
+A comprehensive tool for generating Monte Carlo samples of aerodynamic coefficients compatible with ArduPilot SITL for aircraft simulation and analysis.
 
 ## Features
 
-- **C++ Struct Definition**: Complete aerodynamic coefficients struct compatible with C++ applications
+- **ArduPilot SITL Compatibility**: Native coefficient format matching ArduPilot SITL SIM_Plane structure
+- **C++ Struct Definition**: Complete aerodynamic coefficients struct compatible with ArduPilot and C++ applications
 - **Interactive GUI**: User-friendly interface for configuring coefficient parameters
 - **Monte Carlo Simulation**: Generate thousands of coefficient samples with various probability distributions
 - **Statistical Analysis**: Automatic generation of statistical summaries
-- **CSV Export**: Export results in CSV format for further analysis
+- **CSV Export**: Export results in CSV format for direct use with ArduPilot flight testing
 - **Configuration Management**: Save and load coefficient configurations
 - **Progress Tracking**: Real-time progress updates during simulation
 
@@ -42,16 +43,17 @@ A comprehensive tool for generating Monte Carlo samples of aerodynamic coefficie
 
 ## Coefficient Categories
 
-The tool organizes aerodynamic coefficients into logical groups:
+The tool organizes aerodynamic coefficients into logical groups matching ArduPilot SITL structure:
 
-- **Basic Properties**: Wing geometry and basic parameters
-- **Lift Coefficients**: Lift-related aerodynamic derivatives
-- **Drag Coefficients**: Drag-related aerodynamic derivatives
-- **Side Force**: Lateral force coefficients
-- **Rolling Moment**: Roll moment coefficients
-- **Pitching Moment**: Pitch moment coefficients
-- **Yawing Moment**: Yaw moment coefficients
-- **Control Limits**: Maximum control surface deflections
+- **Geometry Parameters**: Wing area, span, and chord (s, b, c)
+- **Lift Coefficients**: Lift-related aerodynamic derivatives (c_lift_*)
+- **Additional Parameters**: Mass coefficient, Oswald factor, stall angle
+- **Drag Coefficients**: Drag-related aerodynamic derivatives (c_drag_*)
+- **Side Force Coefficients**: Lateral force coefficients (c_y_*)
+- **Roll Moment Coefficients**: Roll moment coefficients (c_l_*)
+- **Pitch Moment Coefficients**: Pitch moment coefficients (c_m_*)
+- **Yaw Moment Coefficients**: Yaw moment coefficients (c_n_*)
+- **Control Surface Limits**: Maximum control surface deflections
 
 ## File Structure
 
@@ -69,9 +71,9 @@ The simulation generates:
 - CSV file with statistical summary
 - JSON metadata file with simulation parameters
 
-## C++ Integration
+## ArduPilot SITL Integration
 
-The `aerodynamic_coefficients.h` file provides a C++ struct that matches the Python data structure, enabling easy integration with C++ simulation codes.
+The `aerodynamic_coefficients.h` file provides a C++ struct that matches the ArduPilot SITL coefficient structure, enabling direct integration with ArduPilot flight testing and simulation workflows.
 
 ## Example Usage
 

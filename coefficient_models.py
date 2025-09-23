@@ -66,60 +66,85 @@ class CoefficientConfig:
 
 
 class AerodynamicCoefficientSet:
-    """Manages a complete set of unified aerodynamic model coefficients."""
+    """Manages a complete set of ArduPilot SITL aerodynamic coefficients."""
     
-    # Default coefficient definitions with descriptions - UNIFIED MODEL ONLY
+    # Default coefficient definitions with descriptions - ARDUPILOT SITL NATIVE FORMAT
     DEFAULT_COEFFICIENTS = {
-        # Basic aircraft parameters
-        's': CoefficientConfig('s', 0.9, description='Wing area (m²)'),
-        'b': CoefficientConfig('b', 3.0, description='Wing span (m)'),
-        'c': CoefficientConfig('c', 0.3, description='Mean aerodynamic chord (m)'),
+        # ====================================================================
+        # GEOMETRY PARAMETERS
+        # ====================================================================
+        's': CoefficientConfig('s', 0.45, description='Wing area (m²)'),
+        'b': CoefficientConfig('b', 1.88, description='Wing span (m)'),
+        'c': CoefficientConfig('c', 0.24, description='Mean aerodynamic chord (m)'),
+        
+        # ====================================================================
+        # LIFT COEFFICIENTS
+        # ====================================================================
+        'c_lift_0': CoefficientConfig('c_lift_0', 0.56, description='Base lift coefficient'),
+        'c_lift_deltae': CoefficientConfig('c_lift_deltae', 0.0, description='Lift coefficient due to elevator deflection'),
+        'c_lift_a': CoefficientConfig('c_lift_a', 6.9, description='Lift coefficient due to angle of attack'),
+        'c_lift_q': CoefficientConfig('c_lift_q', 0.0, description='Lift coefficient due to pitch rate'),
+        
+        # ====================================================================
+        # ADDITIONAL PARAMETERS
+        # ====================================================================
         'mcoeff': CoefficientConfig('mcoeff', 50.0, description='Mass coefficient'),
         'oswald': CoefficientConfig('oswald', 0.9, description='Oswald efficiency factor'),
         'alpha_stall': CoefficientConfig('alpha_stall', 0.4712, description='Stall angle of attack (rad)'),
         
-        # Control limits
+        # ====================================================================
+        # DRAG COEFFICIENTS
+        # ====================================================================
+        'c_drag_0': CoefficientConfig('c_drag_0', 0.03, description='Base drag coefficient'),
+        'c_drag_q': CoefficientConfig('c_drag_q', 0.0, description='Drag coefficient due to pitch rate'),
+        'c_drag_deltae': CoefficientConfig('c_drag_deltae', 0.0, description='Drag coefficient due to elevator deflection'),
+        'c_drag_p': CoefficientConfig('c_drag_p', 0.1, description='Drag coefficient due to roll rate'),
+        'c_drag_a': CoefficientConfig('c_drag_a', 0.30, description='Drag coefficient due to angle of attack'),
+        
+        # ====================================================================
+        # SIDE FORCE COEFFICIENTS
+        # ====================================================================
+        'c_y_0': CoefficientConfig('c_y_0', 0.0, description='Base side force coefficient'),
+        'c_y_b': CoefficientConfig('c_y_b', -0.98, description='Side force coefficient due to sideslip angle'),
+        'c_y_p': CoefficientConfig('c_y_p', 0.0, description='Side force coefficient due to roll rate'),
+        'c_y_r': CoefficientConfig('c_y_r', 0.0, description='Side force coefficient due to yaw rate'),
+        'c_y_deltaa': CoefficientConfig('c_y_deltaa', 0.0, description='Side force coefficient due to aileron deflection'),
+        'c_y_deltar': CoefficientConfig('c_y_deltar', -0.2, description='Side force coefficient due to rudder deflection'),
+        
+        # ====================================================================
+        # ROLL MOMENT COEFFICIENTS
+        # ====================================================================
+        'c_l_0': CoefficientConfig('c_l_0', 0.0, description='Base roll moment coefficient'),
+        'c_l_p': CoefficientConfig('c_l_p', -1.0, description='Roll moment coefficient due to roll rate'),
+        'c_l_b': CoefficientConfig('c_l_b', -0.12, description='Roll moment coefficient due to sideslip angle'),
+        'c_l_r': CoefficientConfig('c_l_r', 0.14, description='Roll moment coefficient due to yaw rate'),
+        'c_l_deltaa': CoefficientConfig('c_l_deltaa', 0.25, description='Roll moment coefficient due to aileron deflection'),
+        'c_l_deltar': CoefficientConfig('c_l_deltar', -0.037, description='Roll moment coefficient due to rudder deflection'),
+        
+        # ====================================================================
+        # PITCH MOMENT COEFFICIENTS
+        # ====================================================================
+        'c_m_0': CoefficientConfig('c_m_0', 0.045, description='Base pitch moment coefficient'),
+        'c_m_a': CoefficientConfig('c_m_a', -0.7, description='Pitch moment coefficient due to angle of attack'),
+        'c_m_q': CoefficientConfig('c_m_q', -20.0, description='Pitch moment coefficient due to pitch rate'),
+        'c_m_deltae': CoefficientConfig('c_m_deltae', 1.0, description='Pitch moment coefficient due to elevator deflection'),
+        
+        # ====================================================================
+        # YAW MOMENT COEFFICIENTS
+        # ====================================================================
+        'c_n_0': CoefficientConfig('c_n_0', 0.0, description='Base yaw moment coefficient'),
+        'c_n_b': CoefficientConfig('c_n_b', 0.25, description='Yaw moment coefficient due to sideslip angle'),
+        'c_n_p': CoefficientConfig('c_n_p', 0.022, description='Yaw moment coefficient due to roll rate'),
+        'c_n_r': CoefficientConfig('c_n_r', -1.0, description='Yaw moment coefficient due to yaw rate'),
+        'c_n_deltaa': CoefficientConfig('c_n_deltaa', 0.0, description='Yaw moment coefficient due to aileron deflection'),
+        'c_n_deltar': CoefficientConfig('c_n_deltar', 0.1, description='Yaw moment coefficient due to rudder deflection'),
+        
+        # ====================================================================
+        # CONTROL SURFACE LIMITS
+        # ====================================================================
         'deltaa_max': CoefficientConfig('deltaa_max', 0.3491, description='Maximum aileron deflection (rad)'),
         'deltae_max': CoefficientConfig('deltae_max', 0.3491, description='Maximum elevator deflection (rad)'),
         'deltar_max': CoefficientConfig('deltar_max', 0.3491, description='Maximum rudder deflection (rad)'),
-        
-        # ====================================================================
-        # UNIFIED AERODYNAMIC MODEL COEFFICIENTS
-        # ====================================================================
-        
-        # CL coefficients for unified model
-        'cl_base_0': CoefficientConfig('cl_base_0', 0.195343, description='Unified model: Base lift coefficient'),
-        'cl_base_alpha': CoefficientConfig('cl_base_alpha', 0.111981, description='Unified model: Lift coefficient due to alpha'),
-        'cl_deltae': CoefficientConfig('cl_deltae', 0.015900, description='Unified model: Lift coefficient due to elevator'),
-        'cl_deltaf': CoefficientConfig('cl_deltaf', 0.009675, description='Unified model: Lift coefficient due to flaps'),
-        'cl_deltaa_L': CoefficientConfig('cl_deltaa_L', 0.006162, description='Unified model: Lift coefficient due to left aileron'),
-        'cl_deltaa_R': CoefficientConfig('cl_deltaa_R', 0.006168, description='Unified model: Lift coefficient due to right aileron'),
-        'cl_cmu': CoefficientConfig('cl_cmu', 2.252691, description='Unified model: Lift coefficient due to propulsion'),
-        'cl_alpha_cmu': CoefficientConfig('cl_alpha_cmu', 0.031598, description='Unified model: Lift coefficient alpha-propulsion interaction'),
-        
-        # CD coefficients for unified model
-        'cd_base_0': CoefficientConfig('cd_base_0', 0.071087, description='Unified model: Base drag coefficient'),
-        'cd_deltae': CoefficientConfig('cd_deltae', 0.000139, description='Unified model: Drag coefficient due to elevator'),
-        'cd_deltaf': CoefficientConfig('cd_deltaf', 0.005921, description='Unified model: Drag coefficient due to flaps'),
-        'cd_deltaa_L': CoefficientConfig('cd_deltaa_L', 0.001166, description='Unified model: Drag coefficient due to left aileron'),
-        'cd_deltaa_R': CoefficientConfig('cd_deltaa_R', 0.003391, description='Unified model: Drag coefficient due to right aileron'),
-        'cd_cmu': CoefficientConfig('cd_cmu', 1.273205, description='Unified model: Drag coefficient due to propulsion'),
-        'cd_alpha_cmu': CoefficientConfig('cd_alpha_cmu', 0.064856, description='Unified model: Drag coefficient alpha-propulsion interaction'),
-        'cd_k_base': CoefficientConfig('cd_k_base', 0.046, description='Unified model: Base induced drag factor'),
-        'cd_k_controls': CoefficientConfig('cd_k_controls', 0.01/120.0, description='Unified model: Controls induced drag factor'),
-        
-        # CM coefficients for unified model
-        'cm_base_0': CoefficientConfig('cm_base_0', 0.340124, description='Unified model: Base pitching moment coefficient'),
-        'cm_base_alpha': CoefficientConfig('cm_base_alpha', -0.035189, description='Unified model: Pitching moment coefficient due to alpha'),
-        'cm_deltae': CoefficientConfig('cm_deltae', -0.077253, description='Unified model: Pitching moment coefficient due to elevator'),
-        'cm_deltaf': CoefficientConfig('cm_deltaf', 0.008949, description='Unified model: Pitching moment coefficient due to flaps'),
-        'cm_deltaa_L': CoefficientConfig('cm_deltaa_L', 0.001488, description='Unified model: Pitching moment coefficient due to left aileron'),
-        'cm_deltaa_R': CoefficientConfig('cm_deltaa_R', 0.000651, description='Unified model: Pitching moment coefficient due to right aileron'),
-        'cm_cmu': CoefficientConfig('cm_cmu', 0.603072, description='Unified model: Pitching moment coefficient due to propulsion'),
-        'cm_alpha_cmu': CoefficientConfig('cm_alpha_cmu', 0.079124, description='Unified model: Pitching moment alpha-propulsion interaction'),
-        'cm_alpha_deltae': CoefficientConfig('cm_alpha_deltae', -0.000863, description='Unified model: Pitching moment alpha-elevator interaction'),
-        'cm_post_stall_0': CoefficientConfig('cm_post_stall_0', -0.343986, description='Unified model: Post-stall pitching moment base'),
-        'cm_post_stall_cl': CoefficientConfig('cm_post_stall_cl', -1.359063, description='Unified model: Post-stall pitching moment due to CL'),
     }
     
     def __init__(self):

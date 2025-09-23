@@ -349,30 +349,18 @@ class MonteCarloGUI:
         self.open_results_button.pack(side=tk.LEFT)
     
     def _create_coefficient_tabs(self):
-        """Create organized tabs for coefficient input."""
-        # Group coefficients by category - UPDATED with unified model coefficients
+        """Create organized tabs for coefficient input - ARDUPILOT SITL FORMAT."""
+        # Group coefficients by category - ARDUPILOT SITL FORMAT
         coefficient_groups = {
-            "Basic Properties": ["s", "b", "c", "mcoeff", "oswald", "alpha_stall"],
-            "Classical Lift": ["c_lift_0", "c_lift_deltae", "c_lift_a", "c_lift_q"],
-            "Classical Drag": ["c_drag_0", "c_drag_q", "c_drag_deltae", "c_drag_p"],
-            "Side Force": ["c_y_0", "c_y_b", "c_y_p", "c_y_r", "c_y_deltaa", "c_y_deltar"],
-            "Rolling Moment": ["c_l_0", "c_l_p", "c_l_b", "c_l_r", "c_l_deltaa", "c_l_deltar"],
-            "Pitching Moment": ["c_m_0", "c_m_a", "c_m_q", "c_m_deltae"],
-            "Yawing Moment": ["c_n_0", "c_n_b", "c_n_p", "c_n_r", "c_n_deltaa", "c_n_deltar"],
-            "Control Limits": ["deltaa_max", "deltae_max", "deltar_max"],
-            "🆕 Unified CL Model": [
-                "cl_base_0", "cl_base_alpha", "cl_deltae", "cl_deltaf", 
-                "cl_deltaa_L", "cl_deltaa_R", "cl_cmu", "cl_alpha_cmu"
-            ],
-            "🆕 Unified CD Model": [
-                "cd_base_0", "cd_deltae", "cd_deltaf", "cd_deltaa_L", "cd_deltaa_R",
-                "cd_cmu", "cd_alpha_cmu", "cd_k_base", "cd_k_controls"
-            ],
-            "🆕 Unified CM Model": [
-                "cm_base_0", "cm_base_alpha", "cm_deltae", "cm_deltaf", "cm_deltaa_L",
-                "cm_deltaa_R", "cm_cmu", "cm_alpha_cmu", "cm_alpha_deltae",
-                "cm_post_stall_0", "cm_post_stall_cl"
-            ]
+            "Geometry": ["s", "b", "c"],
+            "Lift Coefficients": ["c_lift_0", "c_lift_deltae", "c_lift_a", "c_lift_q"],
+            "Additional Parameters": ["mcoeff", "oswald", "alpha_stall"],
+            "Drag Coefficients": ["c_drag_0", "c_drag_q", "c_drag_deltae", "c_drag_p", "c_drag_a"],
+            "Side Force Coefficients": ["c_y_0", "c_y_b", "c_y_p", "c_y_r", "c_y_deltaa", "c_y_deltar"],
+            "Roll Moment Coefficients": ["c_l_0", "c_l_p", "c_l_b", "c_l_r", "c_l_deltaa", "c_l_deltar"],
+            "Pitch Moment Coefficients": ["c_m_0", "c_m_a", "c_m_q", "c_m_deltae"],
+            "Yaw Moment Coefficients": ["c_n_0", "c_n_b", "c_n_p", "c_n_r", "c_n_deltaa", "c_n_deltar"],
+            "Control Surface Limits": ["deltaa_max", "deltae_max", "deltar_max"]
         }
         
         for group_name, coeff_names in coefficient_groups.items():
